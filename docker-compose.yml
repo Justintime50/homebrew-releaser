@@ -14,7 +14,7 @@ services:
       - INPUT_GITHUB_TOKEN=
       - INPUT_COMMIT_OWNER=justintime50
       - INPUT_COMMIT_EMAIL=39606064+Justintime50@users.noreply.github.com
-      - INPUT_DEPENDS_ON="python@3.14"
+      - INPUT_DEPENDS_ON="python@3.15"
       - INPUT_INSTALL=virtualenv_install_with_resources
       - INPUT_TEST=assert_match "github-archive \#{version}", shell_output("#{bin}/github-archive --version")
       - INPUT_DOWNLOAD_STRATEGY=

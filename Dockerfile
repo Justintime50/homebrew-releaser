@@ -25,7 +25,7 @@ RUN \
 
 USER linuxbrew
 
-RUN brew install python@3.14 uv
+RUN brew install python@3.15 uv
 
 COPY pyproject.toml .
 COPY homebrew_releaser homebrew_releaser

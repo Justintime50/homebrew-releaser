@@ -11,21 +11,21 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - run: just install lint
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - run: just install coverage
   brew-audit:
     runs-on: ubuntu-latest
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - uses: Homebrew/actions/setup-homebrew@848c272c7bfe984a197bd4d16383f4c106ec61e6 # 2026.09.21.1
       # These Homebrew packages are needed since we have them as fake dependencies for some test output
       - name: Setup required Homebrew packages
@@ -50,7 +50,7 @@ jobs:
             -e INPUT_INSTALL=virtualenv_install_with_resources \
             -e INPUT_UPDATE_README_TABLE=true \
             -e INPUT_FORMULA_INCLUDES="include Language::Python::Virtualenv" \
-            -e INPUT_DEPENDS_ON='"python@3.14"' \
+            -e INPUT_DEPENDS_ON='"python@3.15"' \
             -e INPUT_UPDATE_PYTHON_RESOURCES=true \
             -e INPUT_SKIP_CHECKSUM=true \
             -e INPUT_IGNORE_WARNINGS=true \
@@ -61,7 +61,7 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-python@v1
         with:
-          python-version: '3.14'
+          python-version: '3.15'
       - run: just install coverage
       - uses: codecov/codecov-action@v5
         with:
