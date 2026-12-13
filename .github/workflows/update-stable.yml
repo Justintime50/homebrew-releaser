@@ -17,4 +17,4 @@ jobs:
           git tag --force $STABLE_TAG ${GITHUB_REF##*/}
           git push origin --force $STABLE_TAG
         env:
-          STABLE_TAG: v4
+          STABLE_TAG: v5

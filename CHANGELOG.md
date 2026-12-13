@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v5.0.0 (2026-12-12)
+
+- Upgrades from homebrew v6 to v7
+- Upgrades the bundled Python from 3.14 to 3.15
+
 ## v4.0.0 (2026-08-18)
 
 - Upgrades from homebrew v5 to v6 allowing for parallelization and better security

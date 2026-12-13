@@ -20,7 +20,7 @@ RUN \
     useradd -m linuxbrew && \
     curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | \
         su - linuxbrew -c "NONINTERACTIVE=1 /bin/bash" && \
-    su - linuxbrew -c "git -C /home/linuxbrew/.linuxbrew/Homebrew checkout 6.0.18" && \
+    su - linuxbrew -c "git -C /home/linuxbrew/.linuxbrew/Homebrew checkout 7.0.21" && \
     chown -R linuxbrew:linuxbrew /app
 
 USER linuxbrew

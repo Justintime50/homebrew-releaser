@@ -51,7 +51,7 @@ jobs:
     name: homebrew-releaser
     steps:
       - name: Release project to Homebrew tap
-        uses: Justintime50/homebrew-releaser@v4
+        uses: Justintime50/homebrew-releaser@v5
         with:
           # The name of the homebrew tap to publish your formula to as it appears on GitHub (Homebrew taps must start with `homebrew-`).
           # Required - strings
@@ -84,7 +84,7 @@ jobs:
     name: homebrew-releaser
     steps:
       - name: Release project to Homebrew tap
-        uses: Justintime50/homebrew-releaser@v4
+        uses: Justintime50/homebrew-releaser@v5
         with:
           # The name of the homebrew tap to publish your formula to as it appears on GitHub (Homebrew taps must start with `homebrew-`).
           # Required - strings
@@ -219,7 +219,7 @@ jobs:
     name: homebrew-releaser
     steps:
       - name: Release my project to my Homebrew tap
-        uses: Justintime50/homebrew-releaser@v4
+        uses: Justintime50/homebrew-releaser@v5
         with:
           homebrew_owner: Justintime50
           homebrew_tap: homebrew-formulas
