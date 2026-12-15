@@ -211,7 +211,7 @@ def test_setup_exception(mock_subprocess, mock_logger):
     homebrew_owner = "Justintime50"
     homebrew_tap = "homebrew-formulas"
     commit_email = "user@example.com"
-    with pytest.raises(Exception):
+    with pytest.raises(Exception):  # noqa: B017
         setup_git(homebrew_owner, commit_email, homebrew_owner, homebrew_tap)
 
     mock_logger.assert_not_called()

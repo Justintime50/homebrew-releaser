@@ -45,10 +45,9 @@ def test_upload_checksum_file(mock_make_github_get_request, mock_post_request):
 @patch("homebrew_releaser.utils.make_github_get_request")
 def test_upload_checksum_file_error_on_upload(mock_make_github_get_request, mock_post_request):
     """Tests that we exit on error to upload checksum.txt file."""
-    with patch("builtins.open", mock_open()):
-        with pytest.raises(requests.exceptions.RequestException) as error:
-            upload_checksum_file({"id": 1, "tag_name": "v1.0.0"})
+    with patch("builtins.open", mock_open()), pytest.raises(requests.exceptions.RequestException) as error:
+        upload_checksum_file({"id": 1, "tag_name": "v1.0.0"})
 
-            mock_post_request.assert_called_once()
+        mock_post_request.assert_called_once()
 
     assert "mock-error" == str(error.value)

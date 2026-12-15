@@ -36,7 +36,7 @@ def upload_checksum_file(latest_release: dict[str, Any]) -> None:
     with open(build_dir_path(CHECKSUM_FILE), "rb") as filename:
         checksum_file_content = filename.read()
 
-    upload_url = f"https://uploads.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/{latest_release_id}/assets?name={CHECKSUM_FILE}"  # noqa
+    upload_url = f"https://uploads.github.com/repos/{GITHUB_OWNER}/{GITHUB_REPO}/releases/{latest_release_id}/assets?name={CHECKSUM_FILE}"
     headers = GITHUB_HEADERS.copy()
     headers["Content-Type"] = "text/plain"
 
@@ -54,5 +54,5 @@ def upload_checksum_file(latest_release: dict[str, Any]) -> None:
             message = "checksum.txt already exists in the latest release."
             logger.warning(message)
             non_critical_warnings.append(message)
-            return None
+            return
         raise

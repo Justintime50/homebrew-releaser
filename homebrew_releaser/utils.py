@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 
 import requests
 import woodchips
@@ -12,7 +11,7 @@ from homebrew_releaser.constants import (
 )
 
 
-def make_github_get_request(url: str, stream: Optional[bool] = False) -> requests.Response:
+def make_github_get_request(url: str, stream: bool | None = False) -> requests.Response:
     """Make an HTTP GET request."""
     logger = woodchips.get(LOGGER_NAME)
 
