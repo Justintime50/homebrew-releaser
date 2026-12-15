@@ -2,7 +2,6 @@ import re
 import textwrap
 from typing import (
     Any,
-    Optional,
 )
 
 import chevron  # type: ignore
@@ -28,13 +27,13 @@ def generate_formula_data(
     checksums: list[dict[str, str]],
     install: str,
     tar_url: str,
-    depends_on: Optional[str] = None,
-    test: Optional[str] = None,
-    download_strategy: Optional[str] = None,
-    custom_require: Optional[str] = None,
-    formula_includes: Optional[str] = None,
+    depends_on: str | None = None,
+    test: str | None = None,
+    download_strategy: str | None = None,
+    custom_require: str | None = None,
+    formula_includes: str | None = None,
     update_python_resources: bool = False,
-    version: Optional[str] = None,
+    version: str | None = None,
 ) -> str:
     """Generates the formula data for Homebrew.
 
@@ -203,8 +202,8 @@ class {{class_name}} < Formula
 end
 """
 
-    target_darwin = True if TARGET_DARWIN_AMD64 or TARGET_DARWIN_ARM64 else False
-    target_linux = True if TARGET_LINUX_AMD64 or TARGET_LINUX_ARM64 else False
+    target_darwin = bool(TARGET_DARWIN_AMD64 or TARGET_DARWIN_ARM64)
+    target_linux = bool(TARGET_LINUX_AMD64 or TARGET_LINUX_ARM64)
 
     template_data = {
         "class_name": class_name,

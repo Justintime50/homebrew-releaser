@@ -1,6 +1,5 @@
 import os
 import subprocess  # nosec
-from typing import Optional
 
 import woodchips
 
@@ -79,18 +78,18 @@ def commit_git(homebrew_tap: str, repo_name: str, version: str):
             raise
 
 
-def push_git(homebrew_tap: str, homebrew_owner: str, branch: Optional[str] = None):
+def push_git(homebrew_tap: str, homebrew_owner: str, branch: str | None = None):
     """Pushes git assets to the remote Homebrew tap repo."""
     # fmt: off
     if branch:
         command = ['git', '-C', build_dir_path(homebrew_tap), 'push', f'https://x-access-token:{GITHUB_TOKEN}@github.com/{homebrew_owner}/{homebrew_tap}.git', f"HEAD:{branch}"]  # noqa
     else:
-        command = ['git', '-C', build_dir_path(homebrew_tap), 'push', f'https://x-access-token:{GITHUB_TOKEN}@github.com/{homebrew_owner}/{homebrew_tap}.git']  # noqa
+        command = ['git', '-C', build_dir_path(homebrew_tap), 'push', f'https://x-access-token:{GITHUB_TOKEN}@github.com/{homebrew_owner}/{homebrew_tap}.git']
     # fmt: on
     _run_git_subprocess(command, f"Assets pushed successfully to {homebrew_tap}.")
 
 
-def _run_git_subprocess(command: list[str], debug_message: Optional[str] = None):
+def _run_git_subprocess(command: list[str], debug_message: str | None = None):
     """Runs a git subprocess."""
     logger = woodchips.get(LOGGER_NAME)
 

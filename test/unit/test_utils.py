@@ -66,7 +66,7 @@ def test_write_file():
 def test_write_file_exception():
     with patch("builtins.open", mock_open()) as mock_open_file:
         mock_open_file.side_effect = Exception
-        with pytest.raises(Exception):
+        with pytest.raises(Exception):  # noqa: B017
             write_file("mock-file", "mock-content", mode="w")
 
 

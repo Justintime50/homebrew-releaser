@@ -1,6 +1,6 @@
 import os
 import re
-from typing import Any, Optional, Tuple
+from typing import Any
 
 import pretty_tables
 import woodchips
@@ -38,7 +38,7 @@ def _format_formula_data(homebrew_tap: str) -> list[dict[str, Any]]:
     formulas = []
     files = os.listdir(build_dir_path(homebrew_tap, FORMULA_FOLDER))
 
-    if not any([file.endswith(".rb") for file in files]):
+    if not any(file.endswith(".rb") for file in files):
         raise SystemExit(f"No Ruby files found in {FORMULA_FOLDER}.")
 
     try:
@@ -72,7 +72,7 @@ def _format_formula_data(homebrew_tap: str) -> list[dict[str, Any]]:
                     "homepage": final_homepage,
                 }
                 formulas.append(formula_data)
-    except Exception as error:
+    except Exception as error:  # noqa: BLE001
         raise SystemExit(f"There was a problem opening or reading the formula data: {error}")
 
     return formulas
@@ -107,7 +107,7 @@ def _generate_table(formulas: list[dict[str, Any]]) -> str:
     return final_table
 
 
-def _retrieve_old_table(homebrew_tap: str) -> Tuple[str, bool]:
+def _retrieve_old_table(homebrew_tap: str) -> tuple[str, bool]:
     """Retrives all content between the start/end tags in the README file."""
     logger = woodchips.get(LOGGER_NAME)
 
@@ -178,7 +178,7 @@ def _replace_table_contents(file_content: str, old_table: str, new_table: str, h
         logger.debug(f"{readme} table updated successfully.")
 
 
-def _does_readme_exist(homebrew_tap: str) -> Optional[str]:
+def _does_readme_exist(homebrew_tap: str) -> str | None:
     """Determines the README file to open. The README file must either:
 
     1. Have the file extension of `.md`

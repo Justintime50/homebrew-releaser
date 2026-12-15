@@ -1,5 +1,4 @@
 import os
-from typing import Optional
 
 import woodchips
 
@@ -279,7 +278,7 @@ def _check_required_env_variables():
     logger.debug("All required environment variables are present.")
 
 
-def _download_archive(url: str, stream: Optional[bool] = False) -> str:
+def _download_archive(url: str, stream: bool | None = False) -> str:
     """Gets an archive (eg: zip, tar) from GitHub and saves it locally."""
     response = make_github_get_request(
         url=url,

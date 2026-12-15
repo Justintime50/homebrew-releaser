@@ -97,7 +97,7 @@ def test_generate_formula():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -137,9 +137,12 @@ def test_generate_formula():
   end"""
         in formula
     )
-    assert """test do
+    assert (
+        """test do
     assert_match("my script output", shell_output("my-script-command"))
   end"""
+        in formula
+    )
 
 
 def test_generate_formula_no_article_description():
@@ -167,7 +170,7 @@ def test_generate_formula_no_article_description():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -208,7 +211,7 @@ def test_generate_formula_formula_name_starts_description():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -247,7 +250,7 @@ def test_generate_formula_no_depends_on():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -286,7 +289,7 @@ def test_generate_formula_no_test():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -326,7 +329,7 @@ def test_generate_formula_multiline_fields():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -397,7 +400,7 @@ def test_generate_formula_complete_matrix():
                 "test-generate-formula-complete-matrix.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-generate-formula-complete-matrix"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-generate-formula-complete-matrix"
                     ),
                 },
             },
@@ -405,7 +408,7 @@ def test_generate_formula_complete_matrix():
                 "test-formula-0.1.0-darwin-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-amd64.tar.gz"
                     ),
                 },
             },
@@ -413,7 +416,7 @@ def test_generate_formula_complete_matrix():
                 "test-formula-0.1.0-darwin-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"
                     ),
                 },
             },
@@ -421,7 +424,7 @@ def test_generate_formula_complete_matrix():
                 "test-formula-0.1.0-linux-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"
                     ),
                 },
             },
@@ -429,7 +432,7 @@ def test_generate_formula_complete_matrix():
                 "test-formula-0.1.0-linux-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-arm64.tar.gz"
                     ),
                 },
             },
@@ -475,7 +478,7 @@ def test_generate_formula_darwin_matrix():
                 "test-generate-formula-darwin-matrix.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-generate-formula-darwin-matrix.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-generate-formula-darwin-matrix.tar.gz"
                     ),
                 },
             },
@@ -483,7 +486,7 @@ def test_generate_formula_darwin_matrix():
                 "test-formula-0.1.0-darwin-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-amd64.tar.gz"
                     ),
                 },
             },
@@ -491,7 +494,7 @@ def test_generate_formula_darwin_matrix():
                 "test-formula-0.1.0-darwin-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"
                     ),
                 },
             },
@@ -535,7 +538,7 @@ def test_generate_formula_linux_matrix():
                 "test-generate-formula-linux-matrix.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-generate-formula-linux-matrix.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-generate-formula-linux-matrix.tar.gz"
                     ),
                 },
             },
@@ -543,7 +546,7 @@ def test_generate_formula_linux_matrix():
                 "test-formula-0.1.0-linux-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"
                     ),
                 },
             },
@@ -551,7 +554,7 @@ def test_generate_formula_linux_matrix():
                 "test-formula-0.1.0-linux-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-arm64.tar.gz"
                     ),
                 },
             },
@@ -596,7 +599,7 @@ def test_one_of_each_matrix():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             },
@@ -604,7 +607,7 @@ def test_one_of_each_matrix():
                 "test-formula-0.1.0-darwin-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"
                     ),
                 },
             },
@@ -612,7 +615,7 @@ def test_one_of_each_matrix():
                 "test-formula-0.1.0-linux-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"
                     ),
                 },
             },
@@ -659,7 +662,7 @@ def test_generate_formula_string_false_configs():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -700,7 +703,7 @@ def test_generate_formula_empty_fields():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -744,7 +747,7 @@ def test_generate_formula_download_strategy():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             },
@@ -752,7 +755,7 @@ def test_generate_formula_download_strategy():
                 "test-formula-0.1.0-darwin-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-amd64.tar.gz"
                     ),
                 },
             },
@@ -760,7 +763,7 @@ def test_generate_formula_download_strategy():
                 "test-formula-0.1.0-darwin-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-darwin-arm64.tar.gz"
                     ),
                 },
             },
@@ -768,7 +771,7 @@ def test_generate_formula_download_strategy():
                 "test-formula-0.1.0-linux-amd64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-amd64.tar.gz"
                     ),
                 },
             },
@@ -776,7 +779,7 @@ def test_generate_formula_download_strategy():
                 "test-formula-0.1.0-linux-arm64.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-arm64.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/test-formula/releases/download/0.1.0/test-formula-0.1.0-linux-arm64.tar.gz"
                     ),
                 },
             },
@@ -818,7 +821,7 @@ def test_generate_formula_override_version():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -856,7 +859,7 @@ def test_generate_formula_formula_includes():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
@@ -897,7 +900,7 @@ def test_generate_formula_update_python_resources():
                 f"{repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{repo_name}/releases/download/1.0.0/{repo_name}-1.0.0.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{repo_name}/releases/download/1.0.0/{repo_name}-1.0.0.tar.gz"
                     ),
                 },
             }
@@ -965,7 +968,7 @@ def test_generate_formula_custom_tarball():
                 f"{mock_repo_name}.tar.gz": {
                     "checksum": CHECKSUM,
                     "url": (
-                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"  # noqa
+                        f"{GITHUB_BASE_URL}/justintime50/{mock_repo_name}/archive/refs/tags/{mock_repo_name}-{VERSION}.tar.gz"
                     ),
                 },
             }
