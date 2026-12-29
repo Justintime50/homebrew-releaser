@@ -24,6 +24,10 @@ bandit:
 coverage:
     {{VIRTUAL_BIN}}/pytest --cov={{PROJECT_NAME}} --cov-branch --cov-report=html --cov-report=lcov --cov-report=term-missing --cov-fail-under=90
 
+# Builds the project in preparation for release
+build:
+    uv build
+
 # Cleans the project
 clean:
     rm -rf {{VIRTUAL_ENV}} dist *.egg-info .coverage htmlcov .*cache
