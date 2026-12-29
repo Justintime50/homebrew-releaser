@@ -43,6 +43,10 @@ def _format_formula_data(homebrew_tap: str) -> list[dict[str, Any]]:
 
     try:
         for filename in sorted(files):
+            # Only Ruby formula files hold formula metadata (eg: skip .DS_Store)
+            if not filename.endswith(".rb"):
+                continue
+
             with open(build_dir_path(homebrew_tap, FORMULA_FOLDER, filename), "r") as formula:
                 # Set empty defaults
                 final_name = ""
@@ -108,7 +112,7 @@ def _generate_table(formulas: list[dict[str, Any]]) -> str:
 
 
 def _retrieve_old_table(homebrew_tap: str) -> tuple[str, bool]:
-    """Retrives all content between the start/end tags in the README file."""
+    """Retrieves all content between the start/end tags in the README file."""
     logger = woodchips.get(LOGGER_NAME)
 
     readme = _does_readme_exist(homebrew_tap)
