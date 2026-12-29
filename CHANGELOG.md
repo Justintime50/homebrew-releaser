@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v4.0.2 (2026-12-29)
+
+- Updates the `action.yml` Docker image tag to `4.0.2` so a fresh Docker image build picks up current Homebrew core (including `python@3.15`) and ships the v4.0.1 fixes
+
 ## v4.0.1 (2026-12-28)
 
 - Fixes formula generation crashing when the repository description is only an article or the formula name
