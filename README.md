@@ -26,7 +26,7 @@ When you cut a new release when using this GitHub Action, Homebrew Releaser will
 - The Homebrew formula filename will match the github repo name.
 - It is **highly** recommended to enable debug mode and skip the commit on the first run through to ensure you have configured your workflow correctly and that the generated formula looks the way you want.
 - Homebrew Releaser is **not** compatible with monorepos.
-- Every precaution will be made to ensure that major releases of this action remain compatible (eg: every release of this action rebuilds and packages the current major release such as `v3` as a convenience to users). If you value stability over convenience, it's highly recommended to pin a specific version or commit hash of this action when using it (eg: `v2.0.1`).
+- Every precaution will be made to ensure that major releases of this action remain compatible (eg: every release of this action rebuilds and packages the current major release such as `v4` as a convenience to users). If you value stability over convenience, it's highly recommended to pin a specific version or commit hash of this action when using it (eg: `v2.0.1`).
   - Because we pre-build and pin the Docker image used instead of referencing a local Dockerfile, you **cannot** use the `latest` version/tag of this action and expect it to reflect the latest changes.
 - To avoid releasing interruptions, we set `HOMEBREW_NO_REQUIRE_TAP_TRUST` meaning that any taps used skip trust verification
 
@@ -265,14 +265,14 @@ docker login
 docker buildx create --use
 
 # 4. Build and push the Homebrew Releaser Docker image and push it to Docker registry
-docker buildx build --platform linux/amd64 -t justintime50/homebrew-releaser:3.0.1 --push .
+docker buildx build --platform linux/amd64 -t justintime50/homebrew-releaser:4.1.0 --push .
 
 # 5. Update the image version in `action.yml`
 # 6. Push the code to GitHub
 # 7. Create a `Release` on GitHub matching the version pushed so GitHub Actions marketplace picks it up
 ```
 
-By following these steps, we push the pre-built Docker image to Docker Hub, we then push our source code to GitHub, we then publish the new version of the Action which references the updated pre-built Docker image (dramatically improves performance by using a pre-built image instead of rebuilding on every run). Users will then either use the stable (eg: v3) tag or an explicit commit hash or version.
+By following these steps, we push the pre-built Docker image to Docker Hub, we then push our source code to GitHub, we then publish the new version of the Action which references the updated pre-built Docker image (dramatically improves performance by using a pre-built image instead of rebuilding on every run). Users will then either use the stable (eg: v4) tag or an explicit commit hash or version.
 
 #### Major Releases
 
