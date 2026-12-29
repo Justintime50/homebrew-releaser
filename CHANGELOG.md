@@ -1,11 +1,10 @@
 # CHANGELOG
 
-## v4.1.0 (2026-12-28)
+## v4.0.1 (2026-12-28)
 
 - Fixes formula generation crashing when the repository description is only an article or the formula name
 - Fixes the README project table including non-Ruby files from the formula folder
 - Fixes the console script entry point, which pointed at a missing module
-- Runs on Python 3.11 and newer instead of only Python 3.14
 - Excludes tests from built wheels
 - Migrates license metadata to an SPDX expression
 - Bumps development dependencies and the Codecov GitHub Action
