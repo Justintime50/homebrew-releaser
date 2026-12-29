@@ -91,6 +91,21 @@ def test_format_formula_data():
     }
 
 
+def test_format_formula_data_skips_non_ruby_files(tmp_path):
+    """Tests that non-Ruby files in the formula folder (eg: .DS_Store) are left out of the README table."""
+    formula_folder = tmp_path / "tap" / "Formula"
+    formula_folder.mkdir(parents=True)
+    (formula_folder / "foo.rb").write_text(
+        'class Foo < Formula\n  desc "A foo"\n  homepage "https://example.com"\nend\n'
+    )
+    (formula_folder / ".DS_Store").write_bytes(b"\x00\x00\x00\x01Bud1\xff\xfe\x80")
+
+    with patch("homebrew_releaser.utils.WORKING_DIR", str(tmp_path)):
+        formulas = _format_formula_data("tap")
+
+    assert formulas == [{"name": "foo", "desc": "A foo", "homepage": "https://example.com"}]
+
+
 @patch("homebrew_releaser.utils.WORKING_DIR", "")
 @patch("homebrew_releaser.readme_updater.FORMULA_FOLDER", "formulas")
 def test_format_formula_data_error_reading_formula():

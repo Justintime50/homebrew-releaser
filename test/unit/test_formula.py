@@ -926,6 +926,21 @@ def test_generate_formula_update_python_resources():
     assert "virtualenv_install_with_resources" in formula
 
 
+@pytest.mark.parametrize("description", ["The", "A.", "TestGenerateFormulaArticleOnlyDescription"])
+def test_generate_formula_article_only_description(description):
+    """Tests that a description consisting only of an article or the formula name falls back to the placeholder."""
+    formula = generate_formula_data(
+        owner=USERNAME,
+        repo_name="test-generate-formula-article-only-description",
+        repository={"description": description, "license": LICENSE},
+        checksums=[{"mock.tar.gz": {"checksum": CHECKSUM, "url": "https://github.com/mock.tar.gz"}}],
+        install=INSTALL,
+        tar_url="https://github.com/mock.tar.gz",
+    )
+
+    assert 'desc "NA"' in formula
+
+
 @pytest.mark.parametrize(
     "repo_name,expected_class_name",
     [

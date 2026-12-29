@@ -11,7 +11,7 @@ requires-python = "==3.14.*"
 license = { text = "MIT" }
 authors = [{ name = "Justintime50" }]
 urls = { Homepage = "http://github.com/Justintime50/homebrew-releaser" }
-scripts = { homebrew-releaser = "homebrew_releaser.releaser:main" }
+scripts = { homebrew-releaser = "homebrew_releaser.app:main" }
 dependencies = [
     "chevron == 0.14.*",
     "pretty-tables == 4.*",

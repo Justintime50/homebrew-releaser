@@ -65,8 +65,8 @@ def generate_formula_data(
     if description:
         first_word_of_desc = description.split(" ", 1)
         if first_word_of_desc[0].lower() in ARTICLES or first_word_of_desc[0].lower() == class_name.lower():
-            description = first_word_of_desc[1].strip().capitalize()
-    else:
+            description = first_word_of_desc[1].strip().capitalize() if len(first_word_of_desc) > 1 else ""
+    if not description:
         description = "NA"
 
     dependencies_object: dict[str, Any] = {
