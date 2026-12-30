@@ -14,9 +14,9 @@ urls = { Homepage = "http://github.com/Justintime50/homebrew-releaser" }
 scripts = { homebrew-releaser = "homebrew_releaser.app:main" }
 dependencies = [
     "chevron == 0.14.*",
-    "pretty-tables == 4.*",
+    "pretty-tables == 5.*",
     "requests == 2.*",
-    "woodchips == 2.*",
+    "woodchips == 3.*",
 ]
 optional-dependencies = { dev = [
     "bandit == 1.9.*",
