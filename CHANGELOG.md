@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v4.0.3 (2026-12-29)
+
+- Bumps `pretty-tables` to 5.x and `woodchips` to 3.x
+
 ## v4.0.2 (2026-12-29)
 
 - Updates the `action.yml` Docker image tag to `4.0.2` so a fresh Docker image build picks up current Homebrew core (including `python@3.15`) and ships the v4.0.1 fixes

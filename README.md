@@ -265,7 +265,7 @@ docker login
 docker buildx create --use
 
 # 4. Build and push the Homebrew Releaser Docker image and push it to Docker registry
-docker buildx build --platform linux/amd64 -t justintime50/homebrew-releaser:4.0.2 --push .
+docker buildx build --platform linux/amd64 -t justintime50/homebrew-releaser:4.0.3 --push .
 
 # 5. Update the image version in `action.yml`
 # 6. Push the code to GitHub
