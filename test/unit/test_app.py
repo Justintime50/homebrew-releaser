@@ -283,7 +283,9 @@ def test_run_github_action_update_python_resources(
     mock_logger,
     mock_upload_checksum_file,
 ):
-    run_github_action()
+    formula_dir = "/opt/homebrew/Library/Taps/123/Formula"
+    with patch("homebrew_releaser.app.os.path.isdir", side_effect=lambda path: path == formula_dir):
+        run_github_action()
 
     # TODO: Assert these `called_with` eventually
     mock_logger.assert_called()
@@ -300,7 +302,10 @@ def test_run_github_action_update_python_resources(
     mock_add_formula.assert_called_once()
     mock_commit_formula.assert_called_once()
     mock_push_formula.assert_called_once()
-    mock_update_python_resources.assert_called_once()
+    mock_update_python_resources.assert_called_once_with(
+        formula_dir,
+        f"{mock_make_github_get_request.return_value.json.return_value['name']}.rb",
+    )
     mock_setup_homebrew_tap.assert_called_once()
 
 

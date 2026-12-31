@@ -43,10 +43,16 @@ jobs:
         os: [ubuntu-24.04, macos-latest]
     steps:
       - uses: actions/checkout@v7
+      - name: Use the test repository
+        # GitHub ignores overrides of the default GITHUB_REPOSITORY variable
+        run: |
+          cat >> homebrew_releaser/constants.py <<'EOF'
+
+          GITHUB_REPOSITORY = ["justintime50", "github-actions-test"]
+          GITHUB_OWNER, GITHUB_REPO = GITHUB_REPOSITORY
+          EOF
       - name: Run composite action
         uses: ./
-        env:
-          GITHUB_REPOSITORY: justintime50/github-actions-test
         with:
           debug: true
           homebrew_owner: justintime50
@@ -62,6 +68,17 @@ jobs:
           skip_commit: ${{ github.ref != 'refs/heads/main' || matrix.os != 'ubuntu-24.04' }}
           skip_checksum: true
           ignore_warnings: true
+      - name: Compare generated formula with the existing tap formula
+        run: |
+          if [ "$RUNNER_OS" = "Linux" ]; then
+            brew_bin=/home/linuxbrew/.linuxbrew/bin/brew
+          else
+            brew_bin=$(command -v brew)
+          fi
+          tap="$("$brew_bin" --repository)/Library/Taps/justintime50/homebrew-test"
+          cat "$tap/Formula/github-actions-test.rb"
+          grep -q 'resource "requests" do' "$tap/Formula/github-actions-test.rb"
+          git -C "$tap" diff --exit-code -- Formula/github-actions-test.rb
   coverage:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest

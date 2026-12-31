@@ -199,6 +199,12 @@ def run_github_action():
         HOMEBREW_OWNER,
         HOMEBREW_TAP,
     )
+    # Homebrew only loads formulas from the first matching directory in a tap
+    for subdir in ("Formula", "HomebrewFormula"):
+        candidate = os.path.join(formula_dir, subdir)
+        if os.path.isdir(candidate):
+            formula_dir = candidate
+            break
     formula_filepath = os.path.join(formula_dir, formula_filename)
     write_file(formula_filepath, template, "w")
 
