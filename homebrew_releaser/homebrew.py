@@ -69,3 +69,23 @@ def get_homebrew_version() -> str:
         raise SystemExit(f"An error occurred while getting Homebrew version: {error_output}")
 
     return version.splitlines()[0]
+
+
+def get_homebrew_repository() -> str:
+    """Gets the Homebrew repository path."""
+    brew_path = shutil.which("brew")
+
+    try:
+        repository = subprocess.check_output(
+            f"{brew_path} --repository",
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=TIMEOUT,
+            shell=True,  # nosec
+        )
+    except subprocess.CalledProcessError as e:
+        error_output = e.output if hasattr(e, "output") else ""
+
+        raise SystemExit(f"An error occurred while getting Homebrew repository: {error_output}")
+
+    return repository.strip()
