@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import pytest
 
+from homebrew_releaser.constants import HOMEBREW_OWNER, HOMEBREW_TAP
 from homebrew_releaser.homebrew import (
     get_homebrew_repository,
     get_homebrew_version,
@@ -26,7 +27,10 @@ def test_update_python_resources_error(mock_subprocess, mock_which):
 
     brew_path = shutil.which("brew")
     mock_subprocess.assert_called_once_with(
-        f"brew developer on && cd {FORMULA_PATH} && {brew_path} update-python-resources {formula_name}",
+        (
+            f"brew developer on && cd {FORMULA_PATH} && {brew_path} update-python-resources "
+            f"--install-dependencies {HOMEBREW_OWNER}/{HOMEBREW_TAP}/test-formula"
+        ),
         stderr=subprocess.STDOUT,
         text=True,
         timeout=300,

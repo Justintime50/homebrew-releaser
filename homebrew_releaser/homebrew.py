@@ -4,6 +4,8 @@ import subprocess  # nosec B404
 import woodchips
 
 from homebrew_releaser.constants import (
+    HOMEBREW_OWNER,
+    HOMEBREW_TAP,
     LOGGER_NAME,
     TIMEOUT,
 )
@@ -14,10 +16,14 @@ def update_python_resources(formula_dir: str, formula_filename: str) -> None:
     logger = woodchips.get(LOGGER_NAME)
 
     brew_path = shutil.which("brew")
+    formula_name = f"{HOMEBREW_OWNER}/{HOMEBREW_TAP}/{formula_filename.removesuffix('.rb')}"
 
     try:
         subprocess.check_output(
-            f"brew developer on && cd {formula_dir} && {brew_path} update-python-resources {formula_filename}",
+            (
+                f"brew developer on && cd {formula_dir} && {brew_path} update-python-resources "
+                f"--install-dependencies {formula_name}"
+            ),
             stderr=subprocess.STDOUT,
             text=True,
             timeout=TIMEOUT,

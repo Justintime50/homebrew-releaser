@@ -3,7 +3,7 @@ name: update-stable
 on:
   release:
     types: [published]
-  workflow_dispatch: ~
+  workflow_dispatch:
 
 jobs:
   update-stable:
