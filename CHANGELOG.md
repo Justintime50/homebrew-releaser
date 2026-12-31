@@ -2,7 +2,7 @@
 
 ## v5.0.0 (2026-12-31)
 
-- BREAKING: Converts Homebrew Releaser from a Docker action to a composite GitHub Action using `astral-sh/setup-uv`, the runner's preinstalled Homebrew, and `uv run`, enabling support for both Linux and macOS runners without pulling a Docker image
+- BREAKING: Converts Homebrew Releaser from a Docker action to a composite GitHub Action using `astral-sh/setup-uv`, the runner's preinstalled Homebrew, and `uv run`, enabling support for both Linux and macOS runners without pulling a Docker image. Removes `Dockerfile`, `.dockerignore`, and `docker-compose.yml`
 - Relaxes supported Python versions to `>=3.11`
 - Uses `brew --repository` and the current working directory instead of hardcoded Docker/Linux paths
 

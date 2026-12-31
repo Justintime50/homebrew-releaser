@@ -241,16 +241,6 @@ jobs:
 just --list
 ```
 
-### Run Manually via Docker
-
-Homebrew Releaser does not clean up artifacts after completing since the temporary Docker image on GitHub Actions will be discarded anyway.
-
-**Note:** All environment variables from above must be prepended with `INPUT_` for the local Docker image (eg: `INPUT_SKIP_COMMIT=true`).
-
-```sh
-docker compose up -d --build
-```
-
 ### Releasing
 
 ```sh
