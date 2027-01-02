@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v5.0.1 (2027-01-02)
+
+- Removes `shell=True` from Homebrew subprocess invocations to eliminate shell interpolation risk
+- Pins `astral-sh/setup-uv` in `action.yml` to a full commit SHA
+
 ## v5.0.0 (2026-12-31)
 
 - BREAKING: Converts Homebrew Releaser from a Docker action to a composite GitHub Action using `astral-sh/setup-uv`, the runner's preinstalled Homebrew, and `uv run`, enabling support for both Linux and macOS runners without pulling a Docker image. Removes `Dockerfile`, `.dockerignore`, and `docker-compose.yml`
