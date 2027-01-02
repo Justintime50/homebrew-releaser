@@ -13,7 +13,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@6449a46d07e57ddbe72303f41ea9598ab50a78b9 # v0.8.0
+      - uses: justintime50/composite-actions/bootstrap-python@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           python-version: '3.14'
       - run: just install lint
@@ -23,14 +23,14 @@ jobs:
       matrix:
         python-version: ['3.11', '3.12', '3.13', '3.14']
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@6449a46d07e57ddbe72303f41ea9598ab50a78b9 # v0.8.0
+      - uses: justintime50/composite-actions/bootstrap-python@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           python-version: ${{ matrix.python-version }}
       - run: just install coverage
   brew-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@6449a46d07e57ddbe72303f41ea9598ab50a78b9 # v0.8.0
+      - uses: justintime50/composite-actions/bootstrap-python@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           python-version: '3.14'
       - uses: Homebrew/actions/setup-homebrew@848c272c7bfe984a197bd4d16383f4c106ec61e6 # 2026.09.21.1
@@ -89,7 +89,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@6449a46d07e57ddbe72303f41ea9598ab50a78b9 # v0.8.0
+      - uses: justintime50/composite-actions/bootstrap-python@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           python-version: '3.14'
       - run: just install coverage
