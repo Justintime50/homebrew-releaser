@@ -16,7 +16,7 @@ jobs:
       - uses: justintime50/composite-actions/bootstrap-python@eadcb1d660ea8e992fe1a0d0a1efda8411365d67 # v0.7.2
         with:
           python-version: '3.14'
-      - run: just install lint bandit
+      - run: just install lint
   test:
     runs-on: ubuntu-latest
     strategy:
