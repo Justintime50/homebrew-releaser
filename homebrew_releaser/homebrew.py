@@ -11,23 +11,31 @@ from homebrew_releaser.constants import (
 )
 
 
+def _get_brew_path() -> str:
+    """Resolves the path to the Homebrew binary."""
+    return shutil.which("brew") or "brew"
+
+
 def update_python_resources(formula_dir: str, formula_filename: str) -> None:
     """Runs brew update-python-resources on the formula to add Python resources."""
     logger = woodchips.get(LOGGER_NAME)
 
-    brew_path = shutil.which("brew")
+    brew_path = _get_brew_path()
     formula_name = f"{HOMEBREW_OWNER}/{HOMEBREW_TAP}/{formula_filename.removesuffix('.rb')}"
 
     try:
-        subprocess.check_output(
-            (
-                f"brew developer on && cd {formula_dir} && {brew_path} update-python-resources "
-                f"--install-dependencies {formula_name}"
-            ),
+        subprocess.check_output(  # nosec B603
+            [brew_path, "developer", "on"],
             stderr=subprocess.STDOUT,
             text=True,
             timeout=TIMEOUT,
-            shell=True,  # nosec
+        )
+        subprocess.check_output(  # nosec B603
+            [brew_path, "update-python-resources", "--install-dependencies", formula_name],
+            cwd=formula_dir,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=TIMEOUT,
         )
         logger.info("Updated Python resources successfully.")
     except subprocess.CalledProcessError as e:
@@ -40,15 +48,14 @@ def setup_homebrew_tap(homebrew_owner: str, homebrew_tap: str) -> None:
     """Sets up the Homebrew tap."""
     logger = woodchips.get(LOGGER_NAME)
 
-    brew_path = shutil.which("brew")
+    brew_path = _get_brew_path()
 
     try:
-        subprocess.check_output(
-            f"{brew_path} tap {homebrew_owner}/{homebrew_tap}",
+        subprocess.check_output(  # nosec B603
+            [brew_path, "tap", f"{homebrew_owner}/{homebrew_tap}"],
             stderr=subprocess.STDOUT,
             text=True,
             timeout=TIMEOUT,
-            shell=True,  # nosec
         )
         logger.info("Set up Homebrew tap successfully.")
     except subprocess.CalledProcessError as e:
@@ -59,15 +66,14 @@ def setup_homebrew_tap(homebrew_owner: str, homebrew_tap: str) -> None:
 
 def get_homebrew_version() -> str:
     """Gets the Homebrew version in use."""
-    brew_path = shutil.which("brew")
+    brew_path = _get_brew_path()
 
     try:
-        version = subprocess.check_output(
-            f"{brew_path} --version",
+        version = subprocess.check_output(  # nosec B603
+            [brew_path, "--version"],
             stderr=subprocess.STDOUT,
             text=True,
             timeout=TIMEOUT,
-            shell=True,  # nosec
         )
     except subprocess.CalledProcessError as e:
         error_output = e.output if hasattr(e, "output") else ""
@@ -79,15 +85,14 @@ def get_homebrew_version() -> str:
 
 def get_homebrew_repository() -> str:
     """Gets the Homebrew repository path."""
-    brew_path = shutil.which("brew")
+    brew_path = _get_brew_path()
 
     try:
-        repository = subprocess.check_output(
-            f"{brew_path} --repository",
+        repository = subprocess.check_output(  # nosec B603
+            [brew_path, "--repository"],
             stderr=subprocess.STDOUT,
             text=True,
             timeout=TIMEOUT,
-            shell=True,  # nosec
         )
     except subprocess.CalledProcessError as e:
         error_output = e.output if hasattr(e, "output") else ""

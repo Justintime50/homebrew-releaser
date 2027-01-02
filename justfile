@@ -34,7 +34,7 @@ clean:
     find . -name '*.pyc' -delete
 
 # Lints the project
-lint:
+lint: bandit
     {{VIRTUAL_BIN}}/ruff check {{PROJECT_NAME}}/ {{TEST_DIR}}/
     {{VIRTUAL_BIN}}/ruff format --check {{PROJECT_NAME}}/ {{TEST_DIR}}/
 
