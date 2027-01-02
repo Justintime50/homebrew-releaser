@@ -26,8 +26,8 @@ When you cut a new release when using this GitHub Action, Homebrew Releaser will
 - The Homebrew formula filename will match the github repo name.
 - It is **highly** recommended to enable debug mode and skip the commit on the first run through to ensure you have configured your workflow correctly and that the generated formula looks the way you want.
 - Homebrew Releaser is **not** compatible with monorepos.
-- Every precaution will be made to ensure that major releases of this action remain compatible (eg: every release of this action rebuilds and packages the current major release such as `v4` as a convenience to users). If you value stability over convenience, it's highly recommended to pin a specific version or commit hash of this action when using it (eg: `v2.0.1`).
-  - Because we pre-build and pin the Docker image used instead of referencing a local Dockerfile, you **cannot** use the `latest` version/tag of this action and expect it to reflect the latest changes.
+- Every precaution will be made to ensure that major releases of this action remain compatible (eg: every release of this action rebuilds and packages the current major release such as `v5` as a convenience to users). If you value stability over convenience, it's highly recommended to pin a specific version or commit hash of this action when using it (eg: `v2.0.1`).
+- Runs as a composite action on GitHub-hosted Linux (`ubuntu-latest` / `ubuntu-24.04`) and macOS (`macos-latest`) runners using the runner's preinstalled Homebrew and `uv`.
 - To avoid releasing interruptions, we set `HOMEBREW_NO_REQUIRE_TAP_TRUST` meaning that any taps used skip trust verification
 
 ### GitHub Actions YAML
@@ -51,7 +51,7 @@ jobs:
     name: homebrew-releaser
     steps:
       - name: Release project to Homebrew tap
-        uses: Justintime50/homebrew-releaser@v4
+        uses: Justintime50/homebrew-releaser@v5
         with:
           # The name of the homebrew tap to publish your formula to as it appears on GitHub (Homebrew taps must start with `homebrew-`).
           # Required - strings
@@ -84,7 +84,7 @@ jobs:
     name: homebrew-releaser
     steps:
       - name: Release project to Homebrew tap
-        uses: Justintime50/homebrew-releaser@v4
+        uses: Justintime50/homebrew-releaser@v5
         with:
           # The name of the homebrew tap to publish your formula to as it appears on GitHub (Homebrew taps must start with `homebrew-`).
           # Required - strings
@@ -219,7 +219,7 @@ jobs:
     name: homebrew-releaser
     steps:
       - name: Release my project to my Homebrew tap
-        uses: Justintime50/homebrew-releaser@v4
+        uses: Justintime50/homebrew-releaser@v5
         with:
           homebrew_owner: Justintime50
           homebrew_tap: homebrew-formulas
@@ -241,38 +241,13 @@ jobs:
 just --list
 ```
 
-### Run Manually via Docker
-
-Homebrew Releaser does not clean up artifacts after completing since the temporary Docker image on GitHub Actions will be discarded anyway.
-
-**Note:** All environment variables from above must be prepended with `INPUT_` for the local Docker image (eg: `INPUT_SKIP_COMMIT=true`).
-
-```sh
-docker compose up -d --build
-```
-
 ### Releasing
 
-Releasing Homebrew Releaser takes a few steps, unfortunately to ensure 0 downtime of end-users using the action, it is a manual process:
-
 ```sh
-# 1. Make all code changes including updating `_version.py`
-
-# 2. Login to Docker if needed
-docker login
-
-# 3. Enable buildx in Docker if not already enabled
-docker buildx create --use
-
-# 4. Build and push the Homebrew Releaser Docker image and push it to Docker registry
-docker buildx build --platform linux/amd64 -t justintime50/homebrew-releaser:4.0.3 --push .
-
-# 5. Update the image version in `action.yml`
-# 6. Push the code to GitHub
-# 7. Create a `Release` on GitHub matching the version pushed so GitHub Actions marketplace picks it up
+# 1. Make all code changes including updating `_version.py` and `CHANGELOG.md`
+# 2. Push the code to GitHub
+# 3. Create a `Release` on GitHub matching the version pushed so GitHub Actions Marketplace picks it up and `update-stable.yml` moves the floating major tag (eg: v5)
 ```
-
-By following these steps, we push the pre-built Docker image to Docker Hub, we then push our source code to GitHub, we then publish the new version of the Action which references the updated pre-built Docker image (dramatically improves performance by using a pre-built image instead of rebuilding on every run). Users will then either use the stable (eg: v4) tag or an explicit commit hash or version.
 
 #### Major Releases
 

@@ -91,31 +91,54 @@ inputs:
     required: false
     default: 'false'
 runs:
-  using: docker
-  image: docker://justintime50/homebrew-releaser:4.0.3
-  args:
-    - ${{ inputs.homebrew_owner }}
-    - ${{ inputs.homebrew_tap }}
-    - ${{ inputs.formula_folder }}
-    - ${{ inputs.branch }}
-    - ${{ inputs.github_token }}
-    - ${{ inputs.commit_owner }}
-    - ${{ inputs.commit_email }}
-    - ${{ inputs.depends_on }}
-    - ${{ inputs.install }}
-    - ${{ inputs.test }}
-    - ${{ inputs.download_strategy }}
-    - ${{ inputs.custom_require }}
-    - ${{ inputs.formula_includes }}
-    - ${{ inputs.update_python_resources }}
-    - ${{ inputs.version }}
-    - ${{ inputs.target_darwin_amd64 }}
-    - ${{ inputs.target_darwin_arm64 }}
-    - ${{ inputs.target_linux_amd64 }}
-    - ${{ inputs.target_linux_arm64 }}
-    - ${{ inputs.custom_tarball }}
-    - ${{ inputs.update_readme_table }}
-    - ${{ inputs.skip_commit }}
-    - ${{ inputs.skip_checksum }}
-    - ${{ inputs.debug }}
-    - ${{ inputs.ignore_warnings }}
+  using: composite
+  steps:
+    - name: Set up uv
+      uses: astral-sh/setup-uv@v10.4.2
+    - name: Run Homebrew Releaser
+      shell: bash
+      env:
+        HOMEBREW_NO_AUTO_UPDATE: '1'
+        HOMEBREW_NO_INSTALL_CLEANUP: '1'
+        HOMEBREW_NO_ENV_HINTS: '1'
+        HOMEBREW_NO_ANALYTICS: '1'
+        HOMEBREW_NO_REQUIRE_TAP_TRUST: '1'
+        INPUT_HOMEBREW_OWNER: ${{ inputs.homebrew_owner }}
+        INPUT_HOMEBREW_TAP: ${{ inputs.homebrew_tap }}
+        INPUT_FORMULA_FOLDER: ${{ inputs.formula_folder }}
+        INPUT_BRANCH: ${{ inputs.branch }}
+        INPUT_GITHUB_TOKEN: ${{ inputs.github_token }}
+        INPUT_COMMIT_OWNER: ${{ inputs.commit_owner }}
+        INPUT_COMMIT_EMAIL: ${{ inputs.commit_email }}
+        INPUT_DEPENDS_ON: ${{ inputs.depends_on }}
+        INPUT_INSTALL: ${{ inputs.install }}
+        INPUT_TEST: ${{ inputs.test }}
+        INPUT_DOWNLOAD_STRATEGY: ${{ inputs.download_strategy }}
+        INPUT_CUSTOM_REQUIRE: ${{ inputs.custom_require }}
+        INPUT_FORMULA_INCLUDES: ${{ inputs.formula_includes }}
+        INPUT_UPDATE_PYTHON_RESOURCES: ${{ inputs.update_python_resources }}
+        INPUT_VERSION: ${{ inputs.version }}
+        INPUT_TARGET_DARWIN_AMD64: ${{ inputs.target_darwin_amd64 }}
+        INPUT_TARGET_DARWIN_ARM64: ${{ inputs.target_darwin_arm64 }}
+        INPUT_TARGET_LINUX_AMD64: ${{ inputs.target_linux_amd64 }}
+        INPUT_TARGET_LINUX_ARM64: ${{ inputs.target_linux_arm64 }}
+        INPUT_CUSTOM_TARBALL: ${{ inputs.custom_tarball }}
+        INPUT_UPDATE_README_TABLE: ${{ inputs.update_readme_table }}
+        INPUT_SKIP_COMMIT: ${{ inputs.skip_commit }}
+        INPUT_SKIP_CHECKSUM: ${{ inputs.skip_checksum }}
+        INPUT_DEBUG: ${{ inputs.debug }}
+        INPUT_IGNORE_WARNINGS: ${{ inputs.ignore_warnings }}
+      run: |
+        if ! command -v brew >/dev/null 2>&1; then
+          for brew_bin in /home/linuxbrew/.linuxbrew/bin/brew /opt/homebrew/bin/brew /usr/local/bin/brew; do
+            if [ -x "$brew_bin" ]; then
+              eval "$("$brew_bin" shellenv)"
+              break
+            fi
+          done
+        fi
+        command -v brew >/dev/null 2>&1 || { echo "Homebrew (brew) not found on runner." >&2; exit 1; }
+        work_dir=$(mktemp -d)
+        trap 'rm -rf "$work_dir"' EXIT
+        cd "$work_dir"
+        uv run --project "$GITHUB_ACTION_PATH" homebrew-releaser

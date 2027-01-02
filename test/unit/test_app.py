@@ -21,6 +21,7 @@ from homebrew_releaser.constants import (
 @patch("homebrew_releaser.app.HOMEBREW_TAP", "123")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -48,6 +49,7 @@ def test_run_github_action_skip_commit(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
 ):
@@ -75,6 +77,7 @@ def test_run_github_action_skip_commit(
 @patch("homebrew_releaser.app.upload_checksum_file")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -102,6 +105,7 @@ def test_run_github_action(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
     mock_upload_checksum_file,
@@ -133,6 +137,7 @@ def test_run_github_action(
 @patch("homebrew_releaser.app.upload_checksum_file")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -160,6 +165,7 @@ def test_run_github_action_string_false_config(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
     mock_upload_checksum_file,
@@ -183,6 +189,7 @@ def test_run_github_action_string_false_config(
 @patch("homebrew_releaser.app.upload_checksum_file")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -210,6 +217,7 @@ def test_run_github_action_update_readme(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
     mock_upload_checksum_file,
@@ -240,6 +248,7 @@ def test_run_github_action_update_readme(
 @patch("homebrew_releaser.app.upload_checksum_file")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -269,11 +278,14 @@ def test_run_github_action_update_python_resources(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
     mock_upload_checksum_file,
 ):
-    run_github_action()
+    formula_dir = "/opt/homebrew/Library/Taps/123/Formula"
+    with patch("homebrew_releaser.app.os.path.isdir", side_effect=lambda path: path == formula_dir):
+        run_github_action()
 
     # TODO: Assert these `called_with` eventually
     mock_logger.assert_called()
@@ -290,7 +302,10 @@ def test_run_github_action_update_python_resources(
     mock_add_formula.assert_called_once()
     mock_commit_formula.assert_called_once()
     mock_push_formula.assert_called_once()
-    mock_update_python_resources.assert_called_once()
+    mock_update_python_resources.assert_called_once_with(
+        formula_dir,
+        f"{mock_make_github_get_request.return_value.json.return_value['name']}.rb",
+    )
     mock_setup_homebrew_tap.assert_called_once()
 
 
@@ -302,6 +317,7 @@ def test_run_github_action_update_python_resources(
 @patch("homebrew_releaser.app.upload_checksum_file")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -329,6 +345,7 @@ def test_run_github_action_target_matrix(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
     mock_upload_checksum_file,
@@ -411,6 +428,7 @@ def test_download_private_archive(mock_make_github_get_request, mock_write_file)
 @patch("homebrew_releaser.app.upload_checksum_file")
 @patch("woodchips.get")
 @patch("homebrew_releaser.app.get_homebrew_version")
+@patch("homebrew_releaser.app.get_homebrew_repository", return_value="/opt/homebrew")
 @patch("homebrew_releaser.app.setup_homebrew_tap")
 @patch("homebrew_releaser.app.make_formula_folder")
 @patch("homebrew_releaser.app.setup_git")
@@ -438,6 +456,7 @@ def test_non_critical_warnings_raised(
     mock_setup_git,
     mock_make_formula_folder,
     mock_setup_homebrew_tap,
+    mock_get_homebrew_repository,
     mock_get_homebrew_version,
     mock_logger,
     mock_upload_checksum_file,

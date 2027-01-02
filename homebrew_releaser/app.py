@@ -50,6 +50,7 @@ from homebrew_releaser.git import (
     setup_git,
 )
 from homebrew_releaser.homebrew import (
+    get_homebrew_repository,
     get_homebrew_version,
     setup_homebrew_tap,
     update_python_resources,
@@ -190,17 +191,20 @@ def run_github_action():
     )
 
     formula_filename = f"{repository['name']}.rb"
+    homebrew_repository = get_homebrew_repository()
     formula_dir = os.path.join(
-        os.sep,
-        "home",
-        "linuxbrew",
-        ".linuxbrew",
-        "Homebrew",
+        homebrew_repository,
         "Library",
         "Taps",
         HOMEBREW_OWNER,
         HOMEBREW_TAP,
     )
+    # Homebrew only loads formulas from the first matching directory in a tap
+    for subdir in ("Formula", "HomebrewFormula"):
+        candidate = os.path.join(formula_dir, subdir)
+        if os.path.isdir(candidate):
+            formula_dir = candidate
+            break
     formula_filepath = os.path.join(formula_dir, formula_filename)
     write_file(formula_filepath, template, "w")
 
