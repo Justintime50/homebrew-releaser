@@ -6,28 +6,31 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: '3.14'
-      - run: just install lint
+      - run: just install lint bandit
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         python-version: ['3.11', '3.12', '3.13', '3.14']
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: ${{ matrix.python-version }}
       - run: just install coverage
   brew-audit:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: '3.14'
       - uses: Homebrew/actions/setup-homebrew@848c272c7bfe984a197bd4d16383f4c106ec61e6 # 2026.09.21.1
@@ -43,7 +46,9 @@ jobs:
       matrix:
         os: [ubuntu-24.04, macos-latest]
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Use the test repository
         # GitHub ignores overrides of the default GITHUB_REPOSITORY variable
         run: |
@@ -84,10 +89,10 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-python@v1
+      - uses: justintime50/composite-actions/bootstrap-python@311c376592dc9cfb9516b6c41239a40cefd87fbd # v0.7.1
         with:
           python-version: '3.14'
       - run: just install coverage
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
